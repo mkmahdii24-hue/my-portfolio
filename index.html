@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio | Creative Marketer</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;700&family=Playfair+Display:ital,wght@0,700;1,700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        :root {
+            --bg-color: #0a0a0a;
+            --text-primary: #ffffff;
+            --text-secondary: #a1a1aa;
+            --accent: #3b82f6;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-primary);
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+            cursor: none;
+        }
+
+        .font-serif {
+            font-family: 'Playfair Display', serif;
+        }
+
+        /* Custom Cursor */
+        #cursor {
+            width: 20px;
+            height: 20px;
+            background: white;
+            border-radius: 50%;
+            position: fixed;
+            pointer-events: none;
+            z-index: 9999;
+            mix-blend-mode: difference;
+            transition: transform 0.15s ease-out;
+            transform: translate(-50%, -50%);
+        }
+
+        .cursor-hover {
+            transform: translate(-50%, -50%) scale(4) !important;
+        }
+
+        /* Smooth Reveal Animation */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Project Card Effects */
+        .project-card {
+            overflow: hidden;
+            position: relative;
+        }
+
+        .project-image {
+            transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .project-card:hover .project-image {
+            transform: scale(1.05);
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 1px;
+            bottom: -2px;
+            left: 0;
+            background-color: white;
+            transition: width 0.3s ease;
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        /* Grain Overlay */
+        .grain {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 100%;
+            width: 100%;
+            z-index: 50;
+            pointer-events: none;
+            opacity: 0.04;
+            background-image: url("https://upload.wikimedia.org/wikipedia/commons/7/76/Noise_600x600.png");
+        }
+
+        @media (max-width: 768px) {
+            body { cursor: auto; }
+            #cursor { display: none; }
+        }
+    </style>
+</head>
+<body>
+    <div id="cursor"></div>
+    <div class="grain"></div>
+
+    <!-- Navigation -->
+    <nav class="fixed top-0 left-0 w-full z-40 px-6 py-8 md:px-12 flex justify-between items-center mix-blend-difference">
+        <a href="#" class="text-xl font-bold tracking-tighter hover-target uppercase">MAHDI KHAN.</a>
+        <div class="hidden md:flex space-x-12 text-sm font-medium tracking-widest">
+            <a href="#about" class="nav-link relative hover-target">ABOUT</a>
+            <a href="#marketing" class="nav-link relative hover-target">MARKETING</a>
+            <a href="#ai" class="nav-link relative hover-target">AI</a>
+            <a href="#contact" class="nav-link relative hover-target">CONTACT</a>
+        </div>
+        <button class="md:hidden hover-target">
+            <i data-lucide="menu"></i>
+        </button>
+    </nav>
+
+    <main>
+        <!-- Hero Section -->
+        <section class="min-h-screen flex flex-col justify-center px-6 md:px-12 pt-20">
+            <div class="reveal">
+                <span class="text-blue-500 font-medium tracking-[0.2em] text-xs mb-6 block uppercase">MARKETER & AI ENTHUSIAST</span>
+                <h1 class="text-5xl md:text-8xl lg:text-9xl font-bold leading-tight tracking-tighter mb-12">
+                    Create solutions,<br><span class="font-serif italic font-light">tell stories</span>.
+                </h1>
+            </div>
+            
+            <div class="flex flex-col md:flex-row md:items-end justify-between reveal delay-200">
+                <div class="max-w-md text-zinc-400 leading-relaxed mb-8 md:mb-0">
+                    Focused on delivering work that speaks to the real user and solves their problems.
+                </div>
+                <div class="flex space-x-6 items-center">
+                    <a href="#marketing" class="group flex items-center space-x-3 hover-target">
+                        <span class="text-sm font-bold tracking-widest">EXPLORE WORK</span>
+                        <div class="w-12 h-12 rounded-full border border-zinc-800 flex items-center justify-center group-hover:bg-white group-hover:text-black transition-all duration-300">
+                            <i data-lucide="arrow-down-right" class="w-5 h-5"></i>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section id="about" class="py-32 px-6 md:px-12 bg-black text-white border-y border-zinc-900">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-16 items-center">
+                <div class="reveal">
+                    <h2 class="text-4xl md:text-6xl font-bold tracking-tighter mb-8 leading-tight">I'm Mahdi.</h2>
+                    <div class="space-y-6 text-zinc-400 text-lg md:text-xl leading-relaxed">
+                        <p>I'm a Marketer who likes to collect sneakers, travel the world, shoot things using my camera, and regularly train at the gym.</p>
+                        <p>My CV consists of in-house and agency side experience where I worked across various Marketing disciplines such as Product Marketing, Influencers, Performance, and B2B.</p>
+                    </div>
+                </div>
+                <div class="reveal delay-200">
+                    <div class="aspect-[4/5] bg-zinc-900 overflow-hidden rounded-sm grayscale hover:grayscale-0 transition-all duration-700">
+                        <!-- User's Image -->
+                        <img src="https://moma-teams-photos.corp.google.com/photos/mahdik?sz=600&type=CUSTOM" 
+                             alt="Mahdi Khan" 
+                             class="w-full h-full object-cover"
+                             onerror="this.src='https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&q=80&w=800'">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Marketing Grid -->
+        <section id="marketing" class="py-32 px-6 md:px-12">
+            <div class="flex justify-between items-end mb-20 reveal">
+                <h2 class="text-4xl md:text-6xl font-bold tracking-tighter">Marketing <br>Archive.</h2>
+                <span class="text-zinc-500 text-sm mb-2">2023 — 2026</span>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-12 md:gap-24">
+                <!-- Project 1 -->
+                <div class="project-card reveal">
+                    <div class="aspect-[4/5] bg-zinc-900 mb-6 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&q=80&w=800" alt="Minimal project" class="project-image w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-700">
+                    </div>
+                    <div class="flex justify-between items-start">
+                        <div>
+                            <h3 class="text-2xl font-bold mb-2 uppercase">MWC 2025</h3>
+                            <p class="text-zinc-500 text-sm">Visual Identity & UI/UX</p>
+                        </div>
+                        <span class="text-xs border border-zinc-800 rounded-full px-3 py-1 mt-2">2025</span>
+                    </div>
+                </div>
+
+                <!-- Project 2 -->
+                <div class="project-card reveal delay-100 md:mt-32">
+                    <div class="aspect-[4/5] bg-zinc-900 mb-6 overflow-hidden">
+                        <img src="https://grmdaily.com/wp-content/uploads/2022/07/Screenshot-2022-07-01-at-10.57.19.png" alt="Wireless Festival" class="project-image w-full h-full object-cover object-center grayscale hover:grayscale-0 transition-all duration-700">
+                    </div>
+                    <div class="flex justify-between items-start">
+                        <div>
+                            <h3 class="text-2xl font-bold mb-2 uppercase">YouTube X Wireless Festival</h3>
+                            <p class="text-zinc-500 text-sm">Social & Influencer Marketing</p>
+                        </div>
+                        <span class="text-xs border border-zinc-800 rounded-full px-3 py-1 mt-2">2022</span>
+                    </div>
+                </div>
+
+                <!-- Project 3 -->
+                <div class="project-card reveal">
+                    <div class="aspect-[4/5] bg-zinc-900 mb-6 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1550684848-fac1c5b4e853?auto=format&fit=crop&q=80&w=800" alt="Marketing project" class="project-image w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-700">
+                    </div>
+                    <div class="flex justify-between items-start">
+                        <div>
+                            <h3 class="text-2xl font-bold mb-2 uppercase">UK Ads Marketing</h3>
+                            <p class="text-zinc-500 text-sm">B2B Content Marketing</p>
+                        </div>
+                        <span class="text-xs border border-zinc-800 rounded-full px-3 py-1 mt-2">2022</span>
+                    </div>
+                </div>
+
+                <!-- Project 4 -->
+                <div class="project-card reveal delay-100 md:mt-32">
+                    <div class="aspect-[4/5] bg-zinc-900 mb-6 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1614850523296-d8c1af93d400?auto=format&fit=crop&q=80&w=800" alt="AI project" class="project-image w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-700">
+                    </div>
+                    <div class="flex justify-between items-start">
+                        <div>
+                            <h3 class="text-2xl font-bold mb-2 uppercase">Gemini</h3>
+                            <p class="text-zinc-500 text-sm">Consumer Marketing</p>
+                        </div>
+                        <span class="text-xs border border-zinc-800 rounded-full px-3 py-1 mt-2">2026</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- AI Section -->
+        <section id="ai" class="py-32 px-6 md:px-12 bg-zinc-100 text-black">
+            <div class="max-w-4xl">
+                <div class="reveal">
+                    <h2 class="text-4xl md:text-6xl font-bold tracking-tighter mb-8 leading-tight">I build AI agents and <br>design workflow automations.</h2>
+                    <div class="space-y-6 text-zinc-600 text-lg md:text-xl">
+                        <p>Outside of Marketing projects, I enjoy experimenting with AI to automate tasks.</p>
+                        <p>Using AI to generate images, video, and audio is fun but it doesn't remove the monotonous parts of peoples' day-to-day...</p>
+                        <p>I help people automate tasks, so they can spend their life doing things they truly want to do.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="py-48 px-6 md:px-12 text-center">
+            <div class="reveal">
+                <span class="text-zinc-500 font-medium tracking-[0.2em] text-xs mb-8 block uppercase">Available for coffee</span>
+                <h2 class="text-6xl md:text-8xl lg:text-[10rem] font-bold tracking-tighter mb-12 hover-target">Let's Talk.</h2>
+                <a href="mailto:mahdik@google.com" class="text-2xl md:text-3xl font-light underline underline-offset-8 hover:text-blue-500 transition-colors duration-300">mahdik@google.com</a>
+            </div>
+        </section>
+    </main>
+
+    <footer class="py-12 px-6 md:px-12 border-t border-zinc-900 flex flex-col md:row justify-between items-center space-y-6 md:space-y-0 text-zinc-500 text-sm">
+        <p>© 2025 MAHDI KHAN.</p>
+        <button id="scroll-to-top" class="hover-target">BACK TO TOP</button>
+    </footer>
+
+    <script>
+        // Initialize Lucide icons
+        lucide.createIcons();
+
+        // Custom Cursor Logic
+        const cursor = document.getElementById('cursor');
+        const hoverTargets = document.querySelectorAll('.hover-target, a, button');
+
+        document.addEventListener('mousemove', (e) => {
+            cursor.style.left = e.clientX + 'px';
+            cursor.style.top = e.clientY + 'px';
+        });
+
+        hoverTargets.forEach(target => {
+            target.addEventListener('mouseenter', () => cursor.classList.add('cursor-hover'));
+            target.addEventListener('mouseleave', () => cursor.classList.remove('cursor-hover'));
+        });
+
+        // Scroll Reveal Observer
+        const revealCallback = (entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        };
+
+        const observer = new IntersectionObserver(revealCallback, {
+            threshold: 0.1
+        });
+
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+        // Scroll to top
+        document.getElementById('scroll-to-top').addEventListener('click', () => {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        // Smooth anchor scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    targetElement.scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
